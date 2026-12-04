@@ -1,5 +1,9 @@
 # Changelog
 
+## Retired (2026-12-04)
+
+- Project retired. The repository was archived read-only on 2026-12-04. No support, maintenance or security updates are provided.
+
 ## Unreleased (post-conclusion maintenance, 2026-11-01)
 
 - **Opt-in OLMoE `--cache adaptive` policy.** Two-hit admission for routed experts with a

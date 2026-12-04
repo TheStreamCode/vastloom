@@ -6,6 +6,8 @@ Run giant models. Keep your machine yours
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/TheStreamCode/vastloom)](https://github.com/TheStreamCode/vastloom/releases/latest)
 
+> **Retired on 2026-12-04.** Vastloom is a concluded private research project. This repository is preserved as a read-only record. There is no support, no maintenance, no security update commitment and no further development. It is not a product.
+
 ![Vastloom routes giant model tensors through VRAM, system RAM and NVMe while protecting the host computer](docs/assets/vastloom-hero.png)
 
 Vastloom is a native C++ research runtime that treats VRAM, system RAM and NVMe as one model-aware memory hierarchy. A Safety Governor reserves memory before allocation, every queue and buffer is bounded, original weights stay immutable, and pressure aborts work instead of risking the host.
@@ -68,9 +70,9 @@ The validation reference is one consumer PC: an AMD Ryzen 9 7900X (12 cores, 24 
 | --- | --- |
 | Windows 11 x86-64 | Native CPU paths plus CUDA driver capability and governed allocation validated with MSVC; primary consumer target |
 | Linux x86-64 | Native CPU paths plus CUDA driver capability and governed allocation validated with GCC and Clang; sanitizer jobs pass |
-| macOS | Portable CPU and RAM probe only; CPU CI and Metal remain unvalidated roadmap work |
+| macOS | Portable CPU and RAM probe only; CPU CI and Metal remain unvalidated |
 
-Vastloom therefore works on Windows and Linux today. macOS is a planned portability target, not a validated platform claim.
+Vastloom therefore works on Windows and Linux today. macOS was a planned portability target, not a validated platform claim.
 
 Windows builds use MSVC with UTF-8 source handling. The executable receives the native wide-character command line, converts it to UTF-8 and configures UTF-8 console input and output, so accented prompts do not depend on the legacy ANSI code page.
 
@@ -95,7 +97,7 @@ The DeepSeek refocus consumes pinned range artifacts imported through `tools/imp
 
 Vastloom processes local models, prompts and hardware metadata. It writes no telemetry and makes no remote request; the only network surface is the `serve` command, which binds to loopback only and transmits nothing on its own. Model imports are a separate, explicit opt-in tool that downloads only pinned HTTPS artifacts, checks declared sizes and hashes, and preserves free-disk headroom before publishing an immutable checkpoint. Original weights are never mutated, and derived artifacts are published only after temporary creation, validation and atomic rename.
 
-Report vulnerabilities through the private process in [`SECURITY.md`](SECURITY.md), never in a public issue. The trust boundaries and the pressure ladder are documented in [`docs/SAFETY.md`](docs/SAFETY.md).
+The project is retired, so no security fixes are provided and vulnerability reports are not accepted; see [`SECURITY.md`](SECURITY.md). The trust boundaries and the pressure ladder are documented in [`docs/SAFETY.md`](docs/SAFETY.md).
 
 The runtime follows these invariants before any performance work:
 
@@ -137,11 +139,11 @@ python -m unittest tests/test_distill_evaluate.py -v
 python tests/test_import_hf_model.py
 ```
 
-External model tests are opt-in through the `VASTLOOM_*_MODEL` cache paths; never download a large model only to satisfy a check. Benchmark records must state hardware, model revision, cache state and bytes per token, as described in [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md). Contribution rules, engineering invariants and pull-request expectations are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+External model tests are opt-in through the `VASTLOOM_*_MODEL` cache paths; never download a large model only to satisfy a check. Benchmark records must state hardware, model revision, cache state and bytes per token, as described in [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
 
 ### Project status
 
-Vastloom was a summer-2026 research experiment in governed local inference for giant Mixture-of-Experts (MoE) models, first on DeepSeek V4 Flash and then on Qwen3.8-Flash-Next. The project concluded in October 2026 and the repository is preserved as a working record: it builds, its test suites pass, and every measured claim links to the report or test that defends it. No further milestones are planned. Post-conclusion maintenance continues on opt-in experiments only, such as adaptive expert admission and cgroup-aware memory detection; it reopens no milestone and claims no throughput.
+Vastloom was a summer-2026 research experiment in governed local inference for giant Mixture-of-Experts (MoE) models, first on DeepSeek V4 Flash and then on Qwen3.8-Flash-Next. The project concluded in October 2026 and was archived read-only on 2026-12-04. The repository is preserved as a working record: it builds, its test suites pass, and every measured claim links to the report or test that defends it. No further milestones are planned. Post-conclusion maintenance ended on 2026-12-04; the opt-in experiments, such as adaptive expert admission and cgroup-aware memory detection, remain part of the record. That maintenance reopened no milestone and claimed no throughput.
 
 The October 2026 refocus returned the **primary research track** to DeepSeek V4 Flash 0731 (`UD-IQ2_XXS`), pursued with bounded exact range slices because the full 90.86 GB checkpoint is not stored. The measured steps cover a metadata-only IQ2_XXS store and verified range imports (780,087,788 B in 45 ranges); one deterministic layer-0 execution (129,280 logits, argmax 30,528); bit-identical device expert residency with bounded CPU fallback; independent layer-0 and three-layer chain oracles (logits within 9.54e-07 and 1.91e-06), including a five-token prefill that opens the layer-2 4:1 compressed window (logits within 1.91e-06, hidden within 5.96e-08); a deterministic 2/3-layer hash-routed chain with opt-in CMake tests and a bit-identical GPU chain; and a design-only D4 on-demand byte budget with closed decisions. Qwen3.8-Flash-Next is the comparison/validation track.
 
@@ -173,11 +175,11 @@ Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 lay
 
 ## Support
 
-Vastloom is concluded research software, provided without warranty. Use GitHub Issues for reproducible defects, GitHub Discussions for setup questions and research ideas, and the private process in [`SECURITY.md`](SECURITY.md) for vulnerabilities. The support scope and the diagnostic checklist are in [`SUPPORT.md`](SUPPORT.md).
+Vastloom is retired and no support is provided. The retirement status is recorded in [`SUPPORT.md`](SUPPORT.md); no security updates are provided, as stated in [`SECURITY.md`](SECURITY.md).
 
 ## Contributing
 
-The project has concluded, so new feature work is not planned. Any future change follows [`CONTRIBUTING.md`](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the governance model in [`GOVERNANCE.md`](GOVERNANCE.md).
+Contributions are not accepted: the project concluded in October 2026 and the repository was archived read-only on 2026-12-04. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
@@ -185,5 +187,4 @@ Vastloom is available under the Apache License 2.0; see [`LICENSE`](LICENSE). Co
 
 ---
 
-Maintained by [Michael Gasperini (Mikesoft)](https://mikesoft.it).
-If this project is useful to you, consider [sponsoring its maintenance](https://github.com/sponsors/TheStreamCode).
+Created by [Michael Gasperini (Mikesoft)](https://mikesoft.it). Retired 2026-12-04.

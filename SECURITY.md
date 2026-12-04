@@ -1,27 +1,12 @@
 # Security policy
 
-## Supported versions
+## Status
 
-Vastloom is pre-release research software. Security fixes are made on the latest alpha line;
-older snapshots are not maintained.
+Vastloom is retired. The project concluded in October 2026 and the repository was archived
+read-only on 2026-12-04. There are no supported versions, no security fixes are provided and
+vulnerability reports are not accepted.
 
-| Version | Supported |
-| --- | --- |
-| Latest alpha release | Yes |
-| Older alpha releases | No |
-
-## Reporting a vulnerability
-
-Do not open a public issue for a security problem. Report it privately through GitHub Security
-Advisories on this repository
-(<https://github.com/TheStreamCode/vastloom/security/advisories/new>), or by email to
-<michael@mikesoft.it> with the subject `Vastloom security report` when GitHub is not available.
-
-Include the affected revision and platform, a description of the issue and its impact, reproduction
-steps or a proof of concept, and any mitigation you already know about. Avoid attaching copyrighted
-model weights or sensitive prompts; a minimal synthetic fixture is enough. You can expect an initial
-acknowledgement within 7 days and a status update within 30 days. Disclosure timing is agreed with
-the reporter, and credit is given unless you ask otherwise.
+The sections below describe the archived design and are not a support commitment.
 
 ## Scope
 

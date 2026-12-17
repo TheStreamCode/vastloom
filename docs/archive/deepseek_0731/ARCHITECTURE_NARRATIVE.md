@@ -1,14 +1,14 @@
 # DeepSeek V4 Flash 0731 - engine mechanism narrative (M5-M9)
 
-> **Archived track.** This narrative was extracted verbatim from `docs/ARCHITECTURE.md`
+> **Historical track.** This narrative was extracted verbatim from `docs/ARCHITECTURE.md`
 > in October 2026, when the roadmap's primary execution track moved to
 > Qwen3.8-Flash-Next. It documents the loading, residency, graph and kernel mechanisms
 > the DeepSeek track built; the mechanisms still exist in the code and are exercised by
 > the historical pinned-ggml tests. Read it as the anatomy of the engine, not as a
-> description of the currently targeted model. The frozen track's own index lives in
+> description of the currently targeted model. The historical track's own index lives in
 > [`README.md`](README.md).
 
-## Current inference paths (as written against the frozen DeepSeek track)
+## Inference paths in this track (as written against the frozen DeepSeek track)
 
 Alpha.2 retains the complete synthetic CPU-only reference slice:
 

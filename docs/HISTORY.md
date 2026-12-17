@@ -1,12 +1,12 @@
 # Development log
 
 This page preserves the chronological development record that the README carried before the
-project concluded in October 2026. Current status and results are in
+October 2026 refocus. Current status and results are in
 [`RESULTS.md`](RESULTS.md), and the README is the index.
 
 ## October 2026 — DeepSeek refocus
 
-The project concluded with a scoped refocus that returned the primary execution target to
+The October 2026 refocus returned the primary execution target to
 **DeepSeek V4 Flash 0731** (`UD-IQ2_XXS`), pursued with bounded exact range slices because the full
 90.86 GB checkpoint is not stored, and demoted Qwen3.8-Flash-Next to comparison/validation-only.
 The measured sequence was D1 (metadata identities, catalog and range plans), D2a (one real
@@ -14,8 +14,8 @@ layer-0 execution), D2b.1 (bit-identical device expert residency with bounded CP
 (independent layer-0 oracle), D3/D3b (2/3-layer hash-routed chain and chain oracle), D3c (five-token
 prefill with a non-empty layer-2 4:1 compressed window) and a design-only D4 on-demand expert-range
 budget with closed decisions. The VRAM *payload* tier, ratio-128 layers and
-learned-router/full-depth execution were not implemented and are not planned. **Project concluded;
-no further milestones.**
+learned-router/full-depth execution were not implemented and remain outside the current research
+scope.
 
 ## Current measured position (August 2026)
 

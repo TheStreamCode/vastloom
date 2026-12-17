@@ -1,14 +1,14 @@
 # Future work and how to resume
 
-**Status: research record concluded (October 2026). This file is the memory of what could be
-attempted next; it is not a commitment, an active milestone or a claim.** Nothing in the backlog
-below has been implemented or measured beyond where a dated report says so. Read it together with
+**Status: open research questions and follow-up backlog (October 2026). This file records what
+could be attempted next; it is not a commitment, a scheduled milestone or a claim.** Nothing in the
+backlog below has been implemented or measured beyond where a dated report says so. Read it together with
 [`ROADMAP.md`](../ROADMAP.md), [`DEEPSEEK_V4_FLASH.md`](../DEEPSEEK_V4_FLASH.md) and the validation
 reports under [`reports/`](../reports/README.md).
 
-## 1. Where the record stands
+## 1. Where the track stands
 
-The DeepSeek V4 Flash 0731 reduced-payload track closed D1 through D4 (including D3b/D3c), and the
+The DeepSeek V4 Flash 0731 reduced-payload track completed D1 through D4 (including D3b/D3c), and the
 Qwen3.8-Flash-Next track remains comparison/validation-only. What is measured and defensible:
 
 | Area | Closed gate | Evidence |
@@ -160,7 +160,7 @@ large, with near-tie divergence measured rather than hidden.
   kernels and 64+64-GPU deployment are out of reach for the reference PC (see the DeepInfer
   review). Do not download it.
 - **DSpark / speculative decoding** stays out of scope until an execution loop exists; the
-  historical feasibility work is archived.
+  historical feasibility work is kept as a dated record.
 
 ### F8 — Adopt the SSD-streaming peer-review findings
 
@@ -241,7 +241,7 @@ file into a new claim without re-running the corresponding test.
 ## 6. Decision log pointers
 
 - D4 §11 (closed): first-touch SHA-256, cache sizes, no payload-tier dependency, no fetch in the
-  concluded project.
+  current project scope.
 - `AGENTS.md` execution checkpoint: what is measured, what is not, and how to treat a request to
   re-run a large-model test.
-- `ROADMAP.md` closing note: the same remaining items, stated as not planned.
+- `ROADMAP.md` scope note: the same remaining items, stated as outside the current research scope.

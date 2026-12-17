@@ -1,6 +1,6 @@
 # DeepSeek V4 Flash 0731 reduced-payload track
 
-**Status: primary execution target of the October 2026 refocus (concluded research record).**
+**Status: primary execution target of the October 2026 refocus (active experimental research track).**
 The track uses `unsloth/DeepSeek-V4-Flash-0731-GGUF` at revision
 `fbbb5b93fb787c21338159b0af3318bb3f4d9768` with the `UD-IQ2_XXS` quantization only, and never
 stores the full 90.86 GB checkpoint: it executes through bounded exact range slices imported into
@@ -63,7 +63,7 @@ Seven measured steps; nothing beyond them is claimed.
 
 **Not claimed:** full-model parity, throughput, a VRAM *payload* tier, ratio-128 layers or
 learned-router/full-depth execution. Three layers are 3 of 43 and the five-token prompt is not the
-model's output; those remaining items are not planned in this concluded record. The historical
+model's output; those remaining items remain outside the current research scope. The historical
 IQ1_S full-depth record (60.3 s/token, dated 2026-08-11) is a different, dated experiment and is
 not a revalidation of these numbers.
 

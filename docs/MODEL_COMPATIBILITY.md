@@ -9,13 +9,13 @@ or matching tensor dimensions is never enough to enable execution automatically.
 
 | Model/profile | Current evidence | Execution status |
 |---|---|---|
-| `unsloth/Qwen3.8-Flash-Next-GGUF` `Q8_0` (`qwen4exp`, 125B MoE, 175.3 GiB) | **Comparison/validation track (October 2026 refocus).** Full 48-layer chain, PLE n-gram block and partial RoPE on the official checkpoint; greedy 16/16 token parity with llama.cpp `6fe7498` (CPU, same checkpoint); ~3.3-4 s/token greedy on the reference PC | **Externally validated execution path, no longer primary.** Real checkpoint end-to-end; greedy-only, throughput behind llama.cpp and honestly reported; no new Qwen features planned |
+| `unsloth/Qwen3.8-Flash-Next-GGUF` `Q8_0` (`qwen4exp`, 125B MoE, 175.3 GiB) | **Comparison/validation track (October 2026 refocus).** Full 48-layer chain, PLE n-gram block and partial RoPE on the official checkpoint; greedy 16/16 token parity with llama.cpp `6fe7498` (CPU, same checkpoint); ~3.3-4 s/token greedy on the reference PC | **Externally validated execution path; comparison/validation track.** Real checkpoint end-to-end; greedy-only, throughput behind llama.cpp and honestly reported; new Qwen feature work is outside the current scope |
 | Synthetic TinyTransformer | Native loader, tokenizer, KV cache, generation and CLI vectors | Validated CPU execution |
 | SmolLM2-135M-Instruct | Pinned Safetensors, tokenizer/chat and Transformers parity; dense serve path supports JSON-object mode (`response_format: {"type": "json_object"}`, root object only) and fail-closed control-token rejection | Validated dense CPU execution; constrained JSON output added in `0.5.0-alpha.1` |
 | OLMoE-1B-7B-0924-Instruct | Pinned shards, top-k routes, expert streaming and I/O telemetry | Validated CPU expert streaming |
 | `deepseek-ai/DeepSeek-V4-Flash` preview at `60d8d707...` | Header catalog, tokenizer, reduced main+MTP prefill, five incremental cache steps and exact eight-token greedy/portable seeded generation | Reduced FP32 reference execution only |
 | `deepseek-ai/DeepSeek-V4-Flash-0731` at `7872f01b...` | Public metadata/config reviewed on 2026-08-10 | Not imported, inspected or executed by Vastloom yet |
-| `unsloth/DeepSeek-V4-Flash-0731-GGUF` `UD-IQ2_XXS` | D1 metadata identities and catalog (9,451,968 B store, 1,328 physical / 34,223 logical tensors); 780,087,788 B in 45 verified ranges imported; D2a layer-0 execution deterministic twice (1 of 43 layers, 129,280 logits); D2b.1 device-expert residency bit-identical to the CPU path (18 accelerated, 6 resident matrices / 15,230,976 B, max abs diff 0.0); D2b.2 independent NumPy oracle matches the same logits within 9.54e-07; D3 runs 2–3 hash-routed layers with a chain oracle (tokens 0/1, depths 1–3, logits within 1.91e-06) and a five-token prefill (argmax 20,267; logits 1.91e-06 / hidden 5.96e-08; the layer-2 4:1 compressed window is exercised), two opt-in CMake tests and a bit-identical GPU chain; the D4 design gate is closed with fixed decisions | **Active reduced-payload target (October 2026 refocus).** IQ2_XXS is the only execution quant. The full 90.86 GB checkpoint is not stored locally; the track uses bounded exact range slices through the immutable store. One layer of 43 and a 3-layer hash-routed chain (single- and five-token prefill) are validated against independent oracles; the D4 design gate is closed. D2b is closed except the VRAM *payload* tier, which is not claimed. Ratio-128 layers, learned-router/full-depth execution and full-model execution are explicitly out of scope for this concluded record. Historical full-depth records remain dated and are not revalidated. |
+| `unsloth/DeepSeek-V4-Flash-0731-GGUF` `UD-IQ2_XXS` | D1 metadata identities and catalog (9,451,968 B store, 1,328 physical / 34,223 logical tensors); 780,087,788 B in 45 verified ranges imported; D2a layer-0 execution deterministic twice (1 of 43 layers, 129,280 logits); D2b.1 device-expert residency bit-identical to the CPU path (18 accelerated, 6 resident matrices / 15,230,976 B, max abs diff 0.0); D2b.2 independent NumPy oracle matches the same logits within 9.54e-07; D3 runs 2–3 hash-routed layers with a chain oracle (tokens 0/1, depths 1–3, logits within 1.91e-06) and a five-token prefill (argmax 20,267; logits 1.91e-06 / hidden 5.96e-08; the layer-2 4:1 compressed window is exercised), two opt-in CMake tests and a bit-identical GPU chain; the D4 design gate is closed with fixed decisions | **Active reduced-payload target (October 2026 refocus).** IQ2_XXS is the only execution quant. The full 90.86 GB checkpoint is not stored locally; the track uses bounded exact range slices through the immutable store. One layer of 43 and a 3-layer hash-routed chain (single- and five-token prefill) are validated against independent oracles; the D4 design gate is closed. D2b is closed except the VRAM *payload* tier, which is not claimed. Ratio-128 layers, learned-router/full-depth execution and full-model execution are outside the current research scope. Historical full-depth records remain dated and are not revalidated. |
 | `unsloth/DeepSeek-V4-Flash-0731-GGUF` `UD-IQ1_S` (`fbbb5b93...`) | Catalog, importer, IQ1_S/IQ3_XXS kernels and earlier generate measurements | **Do not execute.** Store deleted on the reference PC. Historical tests and reports only. |
 | `unsloth/Laguna-S-2.1` at `1a646907...` | Public config, custom-code and shard metadata reviewed on 2026-08-10 | Adapter and execution not implemented |
 | Kimi K3-class profiles | Public-roadmap capacity/traffic study only | Not a reference-PC execution target unless one exact complete expert passes the single-tier gate |
@@ -29,7 +29,7 @@ residency, D2b.2 validates the layer-0 logits against an independent NumPy oracl
 a 2/3-layer hash-routed chain for single- and five-token prefill against the independent chain
 oracle, and the D4 design gate is closed with fixed decisions; Qwen3.8-Flash-Next is the
 comparison/validation track. Ratio-128 layers, learned-router/full-depth execution and the VRAM
-payload tier are explicitly out of scope for this concluded record. Rows with a dated-only
+payload tier are outside the current research scope. Rows with a dated-only
 status are records:
 the large checkpoints are no longer present on the reference PC, and the `0.5.0-alpha.1`
 maintenance update did not re-measure or revalidate any large-model path.
@@ -94,8 +94,8 @@ evicted 28, 26 resident matrices / 66,350,080 B, uploaded 135,659,520 B) is bit-
 prefill `[0,1,2,3,4]` (argmax 20,267, logits within 1.91e-06, hidden within 5.96e-08, all 15
 per-layer/per-token routes identical; the layer-2 4:1 compressed window is non-empty, with one
 compressed row selected by positions 3–4, compressed stages 512/128 and six slots per position).
-Ratio-128 layers, learned-router/full-depth execution and the VRAM payload tier remain out of
-scope for this concluded record.
+Ratio-128 layers, learned-router/full-depth execution and the VRAM payload tier remain outside
+the current research scope.
 
 D2b.2 is the first external-reference comparison of this path: an independent NumPy
 implementation (`tools/reference_deepseek_v4_layer_oracle.py`; no C++ calls, no network) parses
@@ -127,7 +127,7 @@ stages 512/128 and six slots per position. The chain contract test includes the 
 D4's design gate is closed with the §11 decisions (SHA-256 first-touch digests; disk bundle cache
 2,000,000,000 B, staging 268,435,456 B, RAM expert cache 1,073,741,824 B; no dependency on the
 VRAM payload tier; no fetch in this project). Ratio-128 layers, learned-router/full-depth
-execution and the VRAM *payload* tier remain out of scope for this concluded record.
+execution and the VRAM *payload* tier remain outside the current research scope.
 Native inspection of the
 three split headers validates 1,328 physical tensors and slices the 129 packed expert matrices
 into 11,008 logical layer/expert bundles. For the historical `UD-IQ1_S` catalog the routed-expert

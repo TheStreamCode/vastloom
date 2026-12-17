@@ -188,7 +188,7 @@ guard is implemented in the chain probe.
    measured with a continuation-level quality gate (WARP) in addition to logit/KL metrics. Vastloom's
    default must stay exact.
 9. **Speculation, revisited only with a draft.** Kimi and DS4 both show speculation helps in the
-   SSD-bound regime; Vastloom's DSpark feasibility work is archived. Any return needs draft weights,
+   SSD-bound regime; Vastloom's DSpark feasibility work is kept as a dated study. Any return needs draft weights,
    a pinned kernel family for reproducibility, and a clear acceptance-rate reporting rule.
 
 ### P2 — optional, after a full-depth execution exists

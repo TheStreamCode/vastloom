@@ -39,13 +39,14 @@ the validation evidence behind it. Execution status by model profile is summariz
   [D3c multi-token oracle](reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md) and
   [D4 design](planning/D4_ON_DEMAND_EXPERT_RANGES.md).
 - **Boundary:** three of 43 layers, no full-model or throughput claim, no VRAM payload tier;
-  ratio-128 and learned-router/full-depth execution are not implemented or planned in this
-  concluded record.
+  ratio-128 and learned-router/full-depth execution are not implemented and remain outside the
+  current research scope.
 
 ## Qwen3.8-Flash-Next (comparison/validation track, llama.cpp-parity validated)
 
-Since the October 2026 refocus this is the comparison/validation track, not the primary execution
-target: the code, tests and external parity evidence stay, but no new Qwen features are planned.
+Since the October 2026 refocus this is the comparison/validation track rather than the primary
+execution target: the code, tests and external parity evidence remain as the reference, and new
+Qwen feature work is outside the current scope.
 
 - **Pinned checkpoint:** `unsloth/Qwen3.8-Flash-Next-Q8_0` GGUF (6 shards,
   175.3 GiB, SHA-256 verified) imported through the canonical immutable

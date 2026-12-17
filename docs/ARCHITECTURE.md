@@ -9,7 +9,7 @@ validation surface. The primary execution target is the **DeepSeek V4 Flash 0731
 `UD-IQ2_XXS` refocus, pursued with bounded exact range slices: one real layer of 43 with
 independent layer-0 and 3-layer chain oracles, an opt-in device-resident expert path and a
 2/3-layer hash-routed chain (single- and five-token prefill) execute from verified artifacts
-(D1–D4). This is a concluded research record.
+(D1–D4). This is the current measured scope of the project, not a full-model claim.
 **Qwen3.8-Flash-Next** (`qwen4exp`) is the comparison/validation track: it remains the only
 externally validated end-to-end path and achieves greedy token parity with llama.cpp. See
 `README.md` and `AGENTS.md` for the current measured position,
@@ -141,7 +141,7 @@ model graph exists yet. This proves the first real GPU math/copy boundary only.
 > in this section - the DeepSeek loading, residency, graph and kernel story - is preserved
 > verbatim in
 > [`archive/deepseek_0731/ARCHITECTURE_NARRATIVE.md`](archive/deepseek_0731/ARCHITECTURE_NARRATIVE.md),
-> where the frozen track keeps its documentation. This section describes the paths the runtime
+> where the historical track keeps its documentation. This section describes the paths the runtime
 > executes today: the Qwen3.8 comparison/validation path, then the October 2026 DeepSeek
 > range-slice path.
 
@@ -191,9 +191,9 @@ an independent NumPy oracle within 9.54e-07 (opt-in CMake test); D3 executes 2- 
 (token 0, 3 layers: argmax 86,051) and its chain oracle matches the probe for tokens 0/1 at
 depths 1–3 within 1.91e-06 and for the five-token prefill `[0,1,2,3,4]` (last-position logits
 within 1.91e-06, hidden within 5.96e-08, non-empty layer-2 4:1 compressed window; two opt-in
-CMake tests; GPU chain bit-identical). The refocus is concluded: the VRAM payload tier,
-ratio-128 layers and learned-router/full-depth execution are not implemented and are not planned
-in this record; `deepseek-forward` still requires a complete checkpoint. The safety boundaries
+CMake tests; GPU chain bit-identical). The VRAM payload tier, ratio-128 layers and
+learned-router/full-depth execution are not implemented and remain outside the current research
+scope; `deepseek-forward` still requires a complete checkpoint. The safety boundaries
 are in [`SAFETY.md`](SAFETY.md).
 
 

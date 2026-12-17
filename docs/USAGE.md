@@ -210,7 +210,7 @@ runtime, with the ghost history sized from the tier capacity and the trace's mea
 ## Run the comparison track (Qwen3.8-Flash-Next)
 
 Qwen3.8 is the comparison/validation track since the October 2026 refocus: the code, tests and
-external parity evidence stay, but no new Qwen features are planned. The track needs the official
+external parity evidence stay, and new Qwen feature work is outside the current scope. The track needs the official
 Unsloth Q8_0 GGUF checkpoint (`qwen4exp`, 6 shards, 175.3 GiB) imported through the canonical store
 first. The import is one-time, verified and read-only: bounded download, per-file SHA-256, atomic
 manifest, immutable publication.

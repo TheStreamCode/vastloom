@@ -1,10 +1,14 @@
 # Changelog
 
-## Retired (2026-12-04)
+## Unreleased (documentation restoration, 2026-12-17)
 
-- Project retired. The repository was archived read-only on 2026-12-04. No support, maintenance or security updates are provided.
+- **Documentation restored to active-project status.** The README, contribution, support and
+  security policies, and status notes across tracked documentation now present Vastloom as an
+  active experimental research project. Contribution, support and private vulnerability-reporting
+  guidance is available again; measurement boundaries and dated reports are unchanged. No code
+  or test changed.
 
-## Unreleased (post-conclusion maintenance, 2026-11-01)
+## Unreleased (maintenance, 2026-11-01)
 
 - **Opt-in OLMoE `--cache adaptive` policy.** Two-hit admission for routed experts with a
   bounded ghost history (identifiers only, at most 4,096) and frequency/recency eviction. The
@@ -31,7 +35,7 @@
   - the DeepSeek track becomes the primary execution target again, because the DeepInfer
     comparison and the newer DeepSeek-V4.1-Flash-1017 model are DeepSeek-centric and the
     research is meant to be DeepSeek-first; Qwen3.8-Flash-Next becomes
-    comparison/validation-only and no new Qwen features are planned;
+    comparison/validation-only and new Qwen feature work is outside the current scope;
   - `unsloth/DeepSeek-V4-Flash-0731-GGUF` at revision
     `fbbb5b93fb787c21338159b0af3318bb3f4d9768` is the pinned profile. `UD-IQ2_XXS` is the only
     execution quant (three GGUF shards, 90.86 GB total); IQ1 / `UD-IQ1_S` stays non-product and
@@ -154,7 +158,7 @@
   cache 2,000,000,000 B / staging 268,435,456 B / RAM expert cache 1,073,741,824 B reserved
   through the Governor, no dependency on the VRAM payload tier (a separate unimplemented item),
   and no fetch in this project.
-- **Measured - P0 expert pack and adaptive I/O (post-conclusion experiment)**:
+- **Measured - P0 expert pack and adaptive I/O (follow-up experiment)**:
   `docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md` implements the two P0 items from the SSD-streaming
   peer review: a derived `vastloom.deepseek-v4-expert-pack.v1` container with one contiguous,
   4 KiB-aligned record per expert (same tensors/order, source-manifest and per-range SHA-256 kept)
@@ -186,14 +190,14 @@
   exists. `docs/reports/C_SMOLLM2_END_TO_END_VALIDATION.md`
   records the pinned SmolLM2-135M import (~273 MB) with the native CLI/reference contract and the
   eight-case serve contract passing end-to-end. Neither note adds a product speed claim.
-- **Closing note**: the remaining items (VRAM *payload* tier, ratio-128 layers,
-  learned-router/full-depth execution) are not planned in this concluded research record; they
-  need new subsystems or the full checkpoint, and no further milestones are tracked. No
-  throughput, full-model or payload-tier claim exists.
+- **Scope note**: the remaining items (VRAM *payload* tier, ratio-128 layers,
+  learned-router/full-depth execution) are not implemented and remain outside the current
+  research scope; they need new subsystems or the full checkpoint. No throughput, full-model or
+  payload-tier claim exists.
 - **Documentation**: README (status and primary-track area, DeepSeek section, limitations),
   AGENTS.md (execution checkpoint, checkpoint availability, range-slice safety invariant,
   DeepSeek CLI boundary), `docs/ROADMAP.md` (D0–D4 checked including D3 single-/multi-token and
-  the closed D4 decisions; remaining items not planned; Qwen Q-series
+  the closed D4 decisions; remaining items outside the current scope; Qwen Q-series
   comparison/validation-only), `docs/MODEL_COMPATIBILITY.md` (`UD-IQ2_XXS` row records the
   metadata, layer-0, device-residency, oracle, chain and multi-token evidence),
   `docs/SAFETY.md` (range-slice, oracle, chain and multi-token invariants), and
@@ -211,7 +215,7 @@
     layer-major/trunk-stationary pipeline, batched Q8_0 GEMM through the opt-in ggml backend,
     chunked Gated DeltaNet recurrence, batched QSA, per-chunk MoE expert union, the
     chunk-boundary invariance contract and the Governor budget plan;
-  - `docs/ROADMAP.md` gains a post-conclusion update section with the blocked backlog and the
+  - `docs/ROADMAP.md` gains a maintenance update section with the blocked backlog and the
     shared entry criteria (large checkpoint plus llama.cpp oracle), points Q11k at its design
     document, and records that Q11j/Q11k supersede the Q11C report's "designed but not
     implemented" wording without rewriting that dated report.
@@ -249,13 +253,13 @@
 
 ## 0.4.0-alpha.5 - 2026-10-12
 
-- **Project conclusion (October 2026)**:
-  - active development has ended after the summer-2026 DeepSeek → Qwen3.8
-    research arc; the repository is preserved as a working record that builds
-    green and keeps every measured claim linked to its report or test;
-  - README now states the concluded status, links the working paper and names
-    the scaffolding an mmap-only runtime lacks; the ROADMAP keeps its open
-    items as the unexecuted plan, not as scheduled work.
+- **Research scope (October 2026)**:
+  - the summer-2026 DeepSeek → Qwen3.8 research arc is recorded in the
+    repository, which builds green and keeps every measured claim linked to
+    its report or test;
+  - README describes the current research scope, links the working paper and
+    names the scaffolding an mmap-only runtime lacks; the ROADMAP keeps its
+    open items as an unexecuted plan, not as scheduled work.
 - **OLMoE prefix-KV session + serve endpoint (October 2026)**:
   - the interrupted OLMoE session work is closed: `OlmoeSession` (persistent
     Governor-reserved KV workspace, M13 pattern) with prefix reuse and

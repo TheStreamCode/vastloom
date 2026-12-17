@@ -187,8 +187,8 @@ currently has:
   independent NumPy oracles within 9.54e-07 / 1.91e-06; opt-in device expert residency is
   bit-identical to the CPU path but is not a VRAM payload tier. The full 90.86 GB checkpoint is not
   stored, so no full-checkpoint execution or generation path exists; ratio-128 layers,
-  learned-router/full-depth execution and the VRAM *payload* tier are not implemented and are not
-  planned in this concluded record. D4 is a design-only byte budget;
+  learned-router/full-depth execution and the VRAM *payload* tier are not implemented and remain
+  outside the current research scope. D4 is a design-only byte budget;
 - native CUDA driver discovery, governed allocation, synchronous copies, one scalar FP32 RMSNorm
   parity kernel and quantized Q8_0/IQ1_S/IQ3_XXS matvec kernels used by the DeepSeek reduced-payload
   graphs with weights resident in VRAM, but no attention/dense CUDA path, no streams and no complete
@@ -230,10 +230,10 @@ fixture is smaller than one megabyte and remains resident in CPU RAM.
 
 ## Research path
 
-> Concluded with the project (October 2026). The DeepSeek refocus ran as D0–D4: D1/D2a/D2b/D3
+> Research scope after the October 2026 refocus. The DeepSeek refocus ran as D0–D4: D1/D2a/D2b/D3
 > (single- and five-token scope) and the design-only D4 were measured; the remaining items (VRAM
-> payload tier, ratio-128, learned-router/full-depth) are not planned and would need new
-> subsystems or the full checkpoint. No further milestones.
+> payload tier, ratio-128, learned-router/full-depth) are not implemented and would need new
+> subsystems or the full checkpoint.
 
 The first production target is DeepSeek V4 Flash-class memory pressure, followed only by MoE
 profiles whose runtime state fits safe host RAM and whose complete expert bundle fits one real RAM
@@ -267,7 +267,7 @@ technical sequence and its measured state are:
 8. adaptive placement, predictive routing and speculative expert deduplication;
 9. OpenAI-compatible local server and coding-agent integration.
 
-Items 5–9 were not executed and are not planned in this concluded record; the design-only D4
+Items 5–9 were not executed and remain outside the current research scope; the design-only D4
 document covers the on-demand expert-range strategy, and the remaining subsystems would need new
 work or the complete checkpoint.
 

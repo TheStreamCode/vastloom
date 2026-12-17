@@ -1,7 +1,7 @@
 # P0 expert-pack and adaptive I/O validation
 
 Validation date: 2026-10-23. Track: DeepSeek V4 Flash 0731, `UD-IQ2_XXS`, hash-routed layers 0–2
-from the existing imported range artifacts. This is a post-conclusion experiment, not a new
+from the existing imported range artifacts. This is a follow-up experiment, not a new
 milestone: it implements the two P0 items of
 [`docs/research/SSD_STREAMING_PEER_REVIEW.md`](../research/SSD_STREAMING_PEER_REVIEW.md) and
 records the result, including the parts that did not improve.

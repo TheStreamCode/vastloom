@@ -1,10 +1,10 @@
-# Archive: DeepSeek V4 Flash 0731 execution track (frozen 2026-08-26)
+# Historical record: DeepSeek V4 Flash 0731 execution track (frozen 2026-08-26)
 
-This directory contains the planning and validation documents for the
+This historical directory contains the planning and validation documents for the
 **DeepSeek V4 Flash 0731** execution track that ran from M0 to M13 on the
-reference PC.
+reference PC. It records a frozen track and does not describe the project's current status.
 
-## Why archived
+## Why this record exists
 
 On 2026-08-26 the project pivoted to a new execution target:
 **Qwen3.8-Flash-Next** (preview of the Qwen4 architecture). The new track is

@@ -14,20 +14,20 @@ hardware, commands, measurements and limitations.
 ## Current reports
 
 - [`TRACE_ADAPTIVE_ADMISSION_VALIDATION.md`](TRACE_ADAPTIVE_ADMISSION_VALIDATION.md) —
-  post-conclusion replay experiment: `trace-sim --policy adaptive` on the bundled synthetic trace
+  follow-up replay experiment: `trace-sim --policy adaptive` on the bundled synthetic trace
   at three capacities. At two slots adaptive keeps 2 hits where LRU and LFU thrash (0), draws level
   at three, and loses at four; `static-hot` is an offline upper bound. Trace-level only: no model,
   no real routing trace, no throughput claim.
 - [`SIMD_BACKEND_EXPERIMENT.md`](SIMD_BACKEND_EXPERIMENT.md) —
-  post-conclusion SIMD experiment: pinned external ggml checkout vs the scalar reference. Layer 0
+  follow-up SIMD experiment: pinned external ggml checkout vs the scalar reference. Layer 0
   12.5× faster, token-0 chain 1.6×, five-token chain 3.2×, same argmax/routes, logits differ by up to
   0.19/0.17/0.46; opt-in only, no default change, parity gate still required.
 - [`C_SMOLLM2_END_TO_END_VALIDATION.md`](C_SMOLLM2_END_TO_END_VALIDATION.md) —
-  post-conclusion small-model path: pinned SmolLM2-135M import (~273 MB) with the native CLI/reference
+  follow-up small-model path: pinned SmolLM2-135M import (~273 MB) with the native CLI/reference
   contract and the eight-case local serve contract passing end-to-end. Dense model only; no
   large-model or throughput claim.
 - [`P0_EXPERT_PACK_IO_VALIDATION.md`](P0_EXPERT_PACK_IO_VALIDATION.md) —
-  post-conclusion P0 experiment: a derived expert pack with one aligned read per expert and an
+  follow-up P0 experiment: a derived expert pack with one aligned read per expert and an
   opt-in buffered/bypass I/O mode on the chain and layer probes. Token 0 drops from 54 to 18 range
   reads, layer 0 from 18 to 6, and the five-token prompt from 264 to 88 with byte-identical
   logits/hidden; actual read-path counters, a direct-I/O proxy and a cold-cache run (eight elevated

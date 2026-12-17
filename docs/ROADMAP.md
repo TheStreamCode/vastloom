@@ -1,39 +1,38 @@
 # Roadmap and acceptance gates
 
-> **Closed as a general programme (October 2026); scoped DeepSeek refocus.**
-> The summer-2026 Qwen programme below is closed: Q0–Q11j are its completed
-> evidence record, and the Qwen open items (Q11k–Q11n, Q12–Q13) are
-> comparison/validation-only, preserved as history rather than scheduled work;
-> Q14 (capability transfer) remains a design-only compass. The repository
-> remains a working record: every completed milestone links to the report or
-> test that defends it.
+> **Research scope and current track (October 2026); scoped DeepSeek refocus.**
+> The summer-2026 Qwen programme below is its completed evidence record: Q0–Q11j
+> are the completed milestones, and the Qwen open items (Q11k–Q11n, Q12–Q13)
+> are comparison/validation-only, kept as history rather than scheduled work;
+> Q14 (capability transfer) remains a design-only compass. Every completed
+> milestone links to the report or test that defends it.
 >
 > **October 2026 refocus:** the primary execution target returns to **DeepSeek V4
 > Flash 0731** (`UD-IQ2_XXS`) via bounded exact range slices, specified as D0–D4
 > at the end of this file. D1, D2a, D2b, D3 (single- and multi-token scope) and the D4 design
-> with closed decisions are measured. This concludes the research record: the VRAM *payload*
-> tier, ratio-128 and learned-router/full-depth execution are not planned and need new
-> subsystems or the full checkpoint. The Qwen track is comparison/validation-only.
+> with closed decisions are measured. The VRAM *payload* tier, ratio-128 and
+> learned-router/full-depth execution are not implemented and remain outside the
+> current research scope; they need new subsystems or the full checkpoint. The
+> Qwen track is comparison/validation-only.
 >
-> **Post-conclusion update `0.5.0-alpha.1` (2026-10-20):** a maintenance and
+> **Maintenance update `0.5.0-alpha.1` (2026-10-20):** a maintenance and
 > serve-safety update on the dense SmolLM2 path (JSON-object constrained
 > decoding, control-token rejection, UTF-8-safe streaming) is recorded at the
-> end of this file. The maintenance slice itself reopens nothing: it advances no
-> large-model milestone.
+> end of this file. The maintenance slice advances no large-model milestone.
 
 Vastloom advances only when each milestone has a measurable correctness and safety gate.
 A command existing in the CLI is not enough; it must run against a validated model path.
 
-> **Architectural pivot (2026-08-26):** the DeepSeek V4 Flash 0731 track (M0–M13) is frozen
-> in `docs/archive/deepseek_0731/`. The new track is **Qwen3.8-Flash-Next** (Qwen4
-> architecture preview). Roadmap Q0–Q14 below.
+> **Architectural pivot (2026-08-26):** the DeepSeek V4 Flash 0731 track (M0–M13) is kept as
+> a historical record in `docs/archive/deepseek_0731/`. The new track is
+> **Qwen3.8-Flash-Next** (Qwen4 architecture preview). Roadmap Q0–Q14 below.
 >
 > **October 2026 refocus:** the Qwen track is now **comparison/validation-only** — Q0–Q11j
-> stay as completed evidence, Q11k–Q13 keep their history but no new Qwen features are
-> planned, and Q14 stays design-only. The primary execution target returns to DeepSeek V4
-> Flash 0731 in the reduced-payload form specified by D0–D4 at the end of this file. The
-> archived M0–M13 record stays frozen; D0–D4 is a new range-slice sequence, not a resumption
-> of it.
+> stay as completed evidence, Q11k–Q13 keep their history while new Qwen feature work is
+> outside the current scope, and Q14 stays design-only. The primary execution target returns
+> to DeepSeek V4 Flash 0731 in the reduced-payload form specified by D0–D4 at the end of this
+> file. The historical M0–M13 record stays unchanged; D0–D4 is a new range-slice sequence,
+> not a resumption of it.
 
 ---
 
@@ -501,9 +500,9 @@ AGENTS.md/CHANGELOG. ~3.3-4 s/token generated, against llama.cpp's 0.32 s/token
 
 ## Q11k - Chunked prefill (Qwen track)
 
-> **Track status (October 2026 refocus): comparison/validation-only.** Q11k is no longer the
-> priority of the active programme; the design and open items below are kept as the Qwen
-> track's contract, not as scheduled work.
+> **Track status (October 2026 refocus): comparison/validation-only.** Q11k is not part of
+> the current primary track; the design and open items below are kept as the Qwen track's
+> contract, not as scheduled work.
 
 > **Design:** [`planning/Q11K_CHUNKED_PREFILL_DESIGN.md`](planning/Q11K_CHUNKED_PREFILL_DESIGN.md)
 > — layer-major/trunk-stationary chunk pipeline, batched Q8_0 GEMM, chunked GDN/QSA, MoE
@@ -600,14 +599,15 @@ documented.
 re-prefills every turn at ~3.5-4 s/token → short-context demos; the realistic long
 context depends on Q11k+Q12, not on Q13.
 
-## Post-conclusion update 0.5.0-alpha.1 (2026-10-20)
+## Maintenance update 0.5.0-alpha.1 (2026-10-20)
 
-> A maintenance and safety update after the project conclusion. The maintenance slice
-> reopens nothing: it advances no large-model milestone, no throughput or parity measurement
-> was repeated, and the Qwen items stay blocked by the shared entry criteria in this section.
-> The separate DeepSeek refocus section below records the only continuation: D1/D2a, D2b, D3
-> (single- and multi-token scope) and the closed D4 design are measured; the VRAM payload tier,
-> ratio-128 and learned-router/full-depth execution are not planned in this concluded record.
+> A maintenance and safety update on the dense SmolLM2 path. The maintenance slice advances no
+> large-model milestone, no throughput or parity measurement was repeated, and the Qwen items
+> stay blocked by the shared entry criteria in this section. The separate DeepSeek refocus
+> section below records the primary track: D1/D2a, D2b, D3 (single- and multi-token scope) and
+> the closed D4 design are measured; the VRAM payload tier, ratio-128 and
+> learned-router/full-depth execution are not implemented and remain outside the current
+> research scope.
 
 ### Completed
 
@@ -636,8 +636,8 @@ context depends on Q11k+Q12, not on Q13.
 
 No large checkpoint is present on the reference PC any more — the Qwen3.8-Flash-Next Q8_0
 GGUF and the DeepSeek V4 Flash 0731 full profile are gone, and a local llama.cpp oracle is not
-available. The items below are **blocked, not retired**. The DeepSeek refocus below does not
-depend on this backlog: it is range-slice based and has its own gates.
+available. The items below are **blocked** by the shared entry criteria. The DeepSeek refocus
+below does not depend on this backlog: it is range-slice based and has its own gates.
 
 | Item | Gate when unblocked |
 |---|---|
@@ -665,7 +665,7 @@ depend on this backlog: it is range-slice based and has its own gates.
 ## DeepSeek refocus (October 2026)
 
 > **Status: DeepSeek refocus measured through D3 (single- and multi-token) and the closed D4
-> design; research record concluded, no full-model claim.** The decision is recorded below and
+> design; active experimental research track, no full-model claim.** The decision is recorded below and
 > seven steps are now measured: a metadata-only IQ2_XXS store and range imports (D1), one real
 > layer-0 execution (D2a), bit-identical device expert residency with bounded CPU fallback
 > (D2b.1), an independent NumPy layer-0 oracle (D2b.2), a deterministic 2/3-layer hash-routed
@@ -681,8 +681,8 @@ depend on this backlog: it is range-slice based and has its own gates.
 > [`D4 on-demand expert ranges`](planning/D4_ON_DEMAND_EXPERT_RANGES.md) documents. Still not
 > claimed: a VRAM *payload* tier (expert bundles still enter governed RAM first), throughput,
 > ratio-128 or learned-router/full-depth execution and any full-model result. Those remaining
-> items are not planned in this concluded research record. Historical full-payload and Qwen
-> records stay dated evidence.
+> items are not implemented and remain outside the current research scope. Historical
+> full-payload and Qwen records stay dated evidence.
 
 **Decision.** The primary execution target returns to **DeepSeek V4 Flash 0731**
 (`unsloth/DeepSeek-V4-Flash-0731-GGUF`, revision
@@ -693,8 +693,8 @@ IQ1 / `UD-IQ1_S` stays non-product and historical. The full checkpoint is **not 
 reference PC: every step below works with bounded exact range slices — trunk tiles, the six
 global consumers and the selected complete expert bundles — through the existing pinned
 importer, immutable store and Safety Governor. Qwen3.8-Flash-Next becomes
-comparison/validation-only: its code, tests and llama.cpp parity evidence stay, and no new
-Qwen features are planned. The `0.5.0-alpha.1` dense serve update remains an orthogonal
+comparison/validation-only: its code, tests and llama.cpp parity evidence stay, and new Qwen
+feature work is outside the current scope. The `0.5.0-alpha.1` dense serve update remains an orthogonal
 maintenance slice.
 
 **Memory contract.** Selected experts are placed in VRAM with a bounded fallback to system
@@ -824,12 +824,12 @@ governed RAM first: this is device residency, not a VRAM *payload* tier
       **Design gate met:** written design plus byte-and-budget analysis with closed decisions,
       and no network, no full-checkpoint download and no execution claim.
 
-**Closing note (October 2026).** Remaining: the VRAM *payload* tier, ratio-128 layers and
-learned-router/full-depth execution — not planned in this concluded research record (they need
-new subsystems or the full checkpoint); no further milestones. The consolidated, dependency-ordered
-backlog for resuming the research — including the Qwen revalidation checklist and the safety entry
-criteria — is [`planning/FUTURE_WORK.md`](planning/FUTURE_WORK.md). A post-conclusion experiment
-implemented the peer review's P0 expert-pack and I/O items and is recorded in
+**Scope note (October 2026).** Remaining: the VRAM *payload* tier, ratio-128 layers and
+learned-router/full-depth execution — these are not implemented and remain outside the current
+research scope (they need new subsystems or the full checkpoint). The consolidated,
+dependency-ordered backlog of open research questions — including the Qwen revalidation checklist
+and the safety entry criteria — is [`planning/FUTURE_WORK.md`](planning/FUTURE_WORK.md). A
+follow-up experiment implemented the peer review's P0 expert-pack and I/O items and is recorded in
 [`reports/P0_EXPERT_PACK_IO_VALIDATION.md`](reports/P0_EXPERT_PACK_IO_VALIDATION.md); it changes no
 milestone or measured claim. A full 90.86 GB checkpoint
 download, IQ1/`UD-IQ1_S` execution, CUDA dense/attention kernels, speculative decoding and any
@@ -838,12 +838,12 @@ against the full checkpoint stays blocked rather than changing that rule.
 
 ---
 
-## Archived track
+## Historical track
 
-The M0–M13 track (DeepSeek V4 Flash 0731) is frozen in `docs/archive/deepseek_0731/`.
-The October 2026 DeepSeek refocus above is a separate reduced-payload sequence and does not
-unfreeze this archive. The C++ tests defending the pinned-ggml parity for
-IQ1_S/IQ2_XXS/Q4_K stay compiled and green — they are historical contracts. For the
-original M14+ (multi-backend, Kimi K3, Laguna, MiniMax, Vulkan/ROCm, multi-NVMe) see the
-archived roadmap preserved in git history (the previous content of this file, retrievable with
-`git log --follow docs/ROADMAP.md`).
+The M0–M13 track (DeepSeek V4 Flash 0731) is kept as a historical record in
+`docs/archive/deepseek_0731/`. The October 2026 DeepSeek refocus above is a separate
+reduced-payload sequence and does not change this historical track. The C++ tests defending the
+pinned-ggml parity for IQ1_S/IQ2_XXS/Q4_K stay compiled and green — they are historical
+contracts. For the original M14+ (multi-backend, Kimi K3, Laguna, MiniMax, Vulkan/ROCm,
+multi-NVMe) see the roadmap record preserved in git history (the previous content of this file,
+retrievable with `git log --follow docs/ROADMAP.md`).

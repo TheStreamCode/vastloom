@@ -69,17 +69,17 @@ cache / 268,435,456-byte staging / 1,073,741,824-byte RAM expert cache, no depen
 VRAM payload tier, and no fetch in this project. That is the whole measured claim: device
 residency is **not** a VRAM payload tier (bundles still enter governed RAM first;
 `ResidencyObject` VRAM is unused); the VRAM *payload* tier, ratio-128 layers and
-learned-router/full-depth execution are not implemented or planned in this concluded research
-record; there is no throughput or full-model result. **Project status: concluded; no further
-milestones.**
+learned-router/full-depth execution are not implemented and remain outside the current research
+scope; there is no throughput or full-model result. **Project status: active experimental
+research project; this is the current measured boundary.**
 The evidence is `docs/reports/D2_IQ2XXS_LAYER0_RANGE_EXECUTION.md`,
 `docs/reports/D2B_DEVICE_RESIDENCY_VALIDATION.md`,
 `docs/reports/D2B_LAYER0_ORACLE_VALIDATION.md`,
 `docs/reports/D3_HASH_CHAIN_VALIDATION.md`,
 `docs/reports/D3B_CHAIN_ORACLE_VALIDATION.md`,
 `docs/reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md` and
-`docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md`; the remaining unplanned items are listed in
-`docs/ROADMAP.md`. The memory
+`docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md`; the remaining items outside the current research
+scope are listed in `docs/ROADMAP.md`. The memory
 contract is: selected experts placed in VRAM with a bounded fallback to system RAM,
 always-active trunk weights streamed from NVMe under the Governor, and no full model resident.
 IQ1 / `UD-IQ1_S` remains non-product and historical; its pinned decoders and reduced-graph
@@ -97,8 +97,9 @@ RAM-headroom override permits Q8_0-native residency (~3.3 s/token when resident)
 resolve through a bounded Q8_0 cache. A VRAM-resident expert tier is implemented and
 bit-identical (`--cuda-experts`) but measures slower than the 12-thread CPU Q8_0 kernel on the
 reference RTX 4070 Super — FP64 parity accumulation cannot use the device's parallel
-reductions — so it stays opt-in; cross-layer prefetch is not implemented. No new Qwen features
-are planned; its code, tests and parity evidence are kept as comparison/validation.
+reductions — so it stays opt-in; cross-layer prefetch is not implemented. Qwen remains the
+comparison/validation track and new Qwen feature work is outside the current scope; its code,
+tests and parity evidence are kept as the reference.
 
 **Checkpoint availability and revalidation (October 2026).** The large checkpoints behind the
 historical evidence above — the Qwen3.8-Flash-Next Q8_0 GGUF (175.3 GiB) and the DeepSeek V4
@@ -110,10 +111,9 @@ checkpoint is re-imported through the canonical immutable store and the llama.cp
 rebuilt at the pinned revision; the DeepSeek refocus does not depend on that backlog because it
 is range-slice based, and D1/D2a/D2b, D3 (single- and multi-token) and the closed D4 design have
 now published measured evidence. The remaining items (VRAM *payload* tier, ratio-128,
-learned-router/full-depth execution) are not implemented and are not planned in this concluded
-research record; no further milestones are tracked. The
-entry criteria are recorded in `docs/ROADMAP.md`; treat a request to re-run a large-model test
-without them as blocked, not as a task.
+learned-router/full-depth execution) are not implemented and remain outside the current research
+scope. The entry criteria are recorded in `docs/ROADMAP.md`; treat a request to re-run a
+large-model test without them as blocked, not as a task.
 
 **Current release scope (`0.5.0-alpha.1`, 2026-10-20).** A maintenance and serve-safety update on
 the **dense SmolLM2 path**: JSON-object constrained decoding
@@ -125,8 +125,8 @@ this update is `docs/reports/0_5_0_ALPHA1_SERVE_SAFETY_VALIDATION.md`; this file
 contract, not a result. The maintenance slice is orthogonal to the DeepSeek refocus and advances
 that track in no way.
 
-**Post-conclusion maintenance updates (2026-11-01).** These sit outside the concluded research
-record and reopen no milestone. (1) OLMoE `--cache adaptive` is an opt-in two-hit admission
+**Recent maintenance updates (2026-11-01).** These sit outside the measured research milestones
+and reopen no milestone. (1) OLMoE `--cache adaptive` is an opt-in two-hit admission
 policy with a bounded ghost history and frequency/recency eviction; `lru` remains the default and
 no model-level speedup is measured. (2) `trace-sim --policy adaptive` replays the same rule on
 recorded traces; the bundled-fixture comparison is
@@ -400,8 +400,8 @@ from `deepseek-gguf-probe-plan` / `deepseek-gguf-global-plan` and the range impo
 `deepseek-forward` still requires a complete checkpoint. The D3 oracle and the opt-in CMake
 contracts are met for both the single- and multi-token scopes, including the five-token leg
 (`vastloom_deepseek_v4_chain_probe`, `vastloom_deepseek_v4_chain_oracle`); the VRAM *payload*
-tier, ratio-128 and learned-router/full-depth execution are not implemented and are not planned
-in this concluded research record. D4 is a closed design-only deliverable with the §11 decisions
+tier, ratio-128 and learned-router/full-depth execution are not implemented and remain outside
+the current research scope. D4 is a closed design-only deliverable with the §11 decisions
 fixed. A range may be fetched only through the pinned importer with its explicit authorization,
 byte cap and disk reserve.
 

@@ -102,5 +102,5 @@ does not return even with both models mapped.
   RAM question, which measurement has now retired separately.
 - As an E4 artifact, the lossless pairing is recorded evidence that target-conditioned
   state injection works end-to-end on exactly this checkpoint family.
-- The 10.9 GiB MXFP4 companion remains catalogued and readable; no further Vastloom
+- The 10.9 GiB MXFP4 companion remains catalogued and readable; no additional Vastloom
   engineering is planned against it unless the serving regime changes fundamentally.

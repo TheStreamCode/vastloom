@@ -6,15 +6,13 @@ Run giant models. Keep your machine yours
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/TheStreamCode/vastloom)](https://github.com/TheStreamCode/vastloom/releases/latest)
 
-> **Retired on 2026-12-04.** Vastloom is a concluded private research project. This repository is preserved as a read-only record. There is no support, no maintenance, no security update commitment and no further development. It is not a product.
-
 ![Vastloom routes giant model tensors through VRAM, system RAM and NVMe while protecting the host computer](docs/assets/vastloom-hero.png)
 
 Vastloom is a native C++ research runtime that treats VRAM, system RAM and NVMe as one model-aware memory hierarchy. A Safety Governor reserves memory before allocation, every queue and buffer is bounded, original weights stay immutable, and pressure aborts work instead of risking the host.
 
 The October 2026 track asked one question: how much of a **90.86 GB DeepSeek V4 Flash** checkpoint can run on a **12 GiB consumer GPU** with 32 GiB of RAM, while keeping every byte hash-verified and every result honest? The record: **780,087,788 B of verified range slices**, one real layer and a deterministic three-layer hash-routed chain, reproduced by independent NumPy oracles within **1e-6**.
 
-**New here? Start with the [two-minute showcase](docs/SHOWCASE.md)**, then [`docs/RESULTS.md`](docs/RESULTS.md). This is concluded research, not a product; full-model parity, throughput and a VRAM payload tier are not claimed.
+**New here? Start with the [two-minute showcase](docs/SHOWCASE.md)**, then [`docs/RESULTS.md`](docs/RESULTS.md). This is experimental research software, not a product; full-model parity, throughput and a VRAM payload tier are not claimed.
 
 ## Install
 
@@ -53,7 +51,7 @@ The loopback server exposes `GET /v1/models` and `POST /v1/chat/completions` on 
 ## Features
 
 - **Primary track: DeepSeek V4 Flash 0731 reduced payload.** `UD-IQ2_XXS` executes from bounded exact range slices imported through the pinned range importer, because the full 90.86 GB checkpoint is not stored: `deepseek-layer-probe` executes one real layer from a metadata store plus three verified artifacts, `deepseek-chain-probe` executes 2/3 hash-routed layers over single- and five-token prompts, independent NumPy oracles reproduce both paths, and opt-in device expert residency is bit-identical to the CPU path without being a VRAM payload tier. See [`docs/CAPABILITIES.md`](docs/CAPABILITIES.md) and the [layer-0](docs/reports/D2_IQ2XXS_LAYER0_RANGE_EXECUTION.md), [residency](docs/reports/D2B_DEVICE_RESIDENCY_VALIDATION.md), [layer-0 oracle](docs/reports/D2B_LAYER0_ORACLE_VALIDATION.md), [chain](docs/reports/D3_HASH_CHAIN_VALIDATION.md), [chain oracle](docs/reports/D3B_CHAIN_ORACLE_VALIDATION.md) and [multi-token oracle](docs/reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md) reports.
-- **Comparison/validation track: Qwen3.8-Flash-Next.** The official Q8_0 GGUF checkpoint executes through the full 48-layer graph, and greedy generation matches llama.cpp token for token on the pinned prompt. This evidence and the KV/long-context machinery are kept as the external validation reference; no new Qwen features are planned. See the [parity report](docs/reports/Q11C_QWEN38_LLAMA_PARITY_VALIDATION.md).
+- **Comparison/validation track: Qwen3.8-Flash-Next.** The official Q8_0 GGUF checkpoint executes through the full 48-layer graph, and greedy generation matches llama.cpp token for token on the pinned prompt. This evidence and the KV/long-context machinery are kept as the external validation reference; new Qwen feature work is outside the current scope. See the [parity report](docs/reports/Q11C_QWEN38_LLAMA_PARITY_VALIDATION.md).
 - **Safety Governor.** Explicit reservations, per-kind and aggregate memory ceilings, lease-protected residency, a pressure ladder, and operating-system-enforced process caps. See [`docs/SAFETY.md`](docs/SAFETY.md).
 - **Governed NVMe streaming.** Routed experts stay immutable on disk and move through bounded, hashed ranges into reserved RAM or VRAM; every transition reserves its destination first.
 - **Real-model adapters.** SmolLM2 dense CPU inference, OLMoE CPU expert streaming with exact I/O telemetry and an opt-in two-hit adaptive expert-cache policy, and the DeepSeek reduced-payload probes above; a header snapshot is never treated as a runnable model.
@@ -97,7 +95,7 @@ The DeepSeek refocus consumes pinned range artifacts imported through `tools/imp
 
 Vastloom processes local models, prompts and hardware metadata. It writes no telemetry and makes no remote request; the only network surface is the `serve` command, which binds to loopback only and transmits nothing on its own. Model imports are a separate, explicit opt-in tool that downloads only pinned HTTPS artifacts, checks declared sizes and hashes, and preserves free-disk headroom before publishing an immutable checkpoint. Original weights are never mutated, and derived artifacts are published only after temporary creation, validation and atomic rename.
 
-The project is retired, so no security fixes are provided and vulnerability reports are not accepted; see [`SECURITY.md`](SECURITY.md). The trust boundaries and the pressure ladder are documented in [`docs/SAFETY.md`](docs/SAFETY.md).
+Report vulnerabilities through the private process in [`SECURITY.md`](SECURITY.md), never in a public issue. The trust boundaries and the pressure ladder are documented in [`docs/SAFETY.md`](docs/SAFETY.md).
 
 The runtime follows these invariants before any performance work:
 
@@ -139,15 +137,15 @@ python -m unittest tests/test_distill_evaluate.py -v
 python tests/test_import_hf_model.py
 ```
 
-External model tests are opt-in through the `VASTLOOM_*_MODEL` cache paths; never download a large model only to satisfy a check. Benchmark records must state hardware, model revision, cache state and bytes per token, as described in [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
+External model tests are opt-in through the `VASTLOOM_*_MODEL` cache paths; never download a large model only to satisfy a check. Benchmark records must state hardware, model revision, cache state and bytes per token, as described in [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md). Contribution rules, engineering invariants and pull-request expectations are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Project status
 
-Vastloom was a summer-2026 research experiment in governed local inference for giant Mixture-of-Experts (MoE) models, first on DeepSeek V4 Flash and then on Qwen3.8-Flash-Next. The project concluded in October 2026 and was archived read-only on 2026-12-04. The repository is preserved as a working record: it builds, its test suites pass, and every measured claim links to the report or test that defends it. No further milestones are planned. Post-conclusion maintenance ended on 2026-12-04; the opt-in experiments, such as adaptive expert admission and cgroup-aware memory detection, remain part of the record. That maintenance reopened no milestone and claimed no throughput.
+Vastloom is an active experimental research project in governed local inference for giant Mixture-of-Experts (MoE) models, first on DeepSeek V4 Flash and then on Qwen3.8-Flash-Next. It started as a summer-2026 research experiment and remains research software rather than a product: it builds from source, its test suites pass, and every measured claim links to the report or test that defends it. Development is research-driven and best effort; no roadmap dates, service levels or release cadence are promised. Recent opt-in experiments include adaptive expert admission and cgroup-aware memory detection; they reopen no milestone and claim no throughput.
 
 The October 2026 refocus returned the **primary research track** to DeepSeek V4 Flash 0731 (`UD-IQ2_XXS`), pursued with bounded exact range slices because the full 90.86 GB checkpoint is not stored. The measured steps cover a metadata-only IQ2_XXS store and verified range imports (780,087,788 B in 45 ranges); one deterministic layer-0 execution (129,280 logits, argmax 30,528); bit-identical device expert residency with bounded CPU fallback; independent layer-0 and three-layer chain oracles (logits within 9.54e-07 and 1.91e-06), including a five-token prefill that opens the layer-2 4:1 compressed window (logits within 1.91e-06, hidden within 5.96e-08); a deterministic 2/3-layer hash-routed chain with opt-in CMake tests and a bit-identical GPU chain; and a design-only D4 on-demand byte budget with closed decisions. Qwen3.8-Flash-Next is the comparison/validation track.
 
-Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 layers or learned-router/full-depth execution. Those remaining items are not planned in this concluded record. The gate list is in [`docs/ROADMAP.md`](docs/ROADMAP.md#deepseek-refocus-october-2026).
+Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 layers or learned-router/full-depth execution. Those remaining items are outside the current research scope. The gate list is in [`docs/ROADMAP.md`](docs/ROADMAP.md#deepseek-refocus-october-2026).
 
 ### Documentation
 
@@ -165,7 +163,7 @@ Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 lay
 - [`docs/reports/`](docs/reports/README.md) — dated validation reports for every milestone, including the DeepSeek reduced-payload series: the layer-0 range execution, the device-residency and layer-0-oracle reports, and the chain, chain-oracle and multi-token-oracle reports.
 - [`docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md`](docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md) — the design-only on-demand expert-range plan and byte budget.
 - [`docs/planning/FUTURE_WORK.md`](docs/planning/FUTURE_WORK.md) — the consolidated, dependency-ordered backlog for resuming the research, with entry criteria and explicit non-goals.
-- [`docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md`](docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md) — the post-conclusion expert-pack and buffered/bypass I/O experiment: one aligned read per expert, byte-identical outputs, neutral warm-cache timings.
+- [`docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md`](docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md) — the follow-up expert-pack and buffered/bypass I/O experiment: one aligned read per expert, byte-identical outputs, neutral warm-cache timings.
 - [`docs/reports/C_SMOLLM2_END_TO_END_VALIDATION.md`](docs/reports/C_SMOLLM2_END_TO_END_VALIDATION.md) — the small-model end-to-end path: pinned SmolLM2-135M import with CLI/reference and serve contracts passing.
 - [`docs/planning/A_SLICE_RESEARCH_FINDINGS.md`](docs/planning/A_SLICE_RESEARCH_FINDINGS.md) — the slice suite result and ranked next speed experiments.
 - [`docs/reports/SIMD_BACKEND_EXPERIMENT.md`](docs/reports/SIMD_BACKEND_EXPERIMENT.md) — the measured scalar-vs-ggml SIMD experiment: 12.5× on layer 0, 3.2× on the five-token chain, opt-in and not bit-identical.
@@ -175,11 +173,11 @@ Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 lay
 
 ## Support
 
-Vastloom is retired and no support is provided. The retirement status is recorded in [`SUPPORT.md`](SUPPORT.md); no security updates are provided, as stated in [`SECURITY.md`](SECURITY.md).
+Vastloom is experimental research software, provided without warranty. Use GitHub Issues for reproducible defects, GitHub Discussions for setup questions and research ideas, and the private process in [`SECURITY.md`](SECURITY.md) for vulnerabilities. The support scope and the diagnostic checklist are in [`SUPPORT.md`](SUPPORT.md).
 
 ## Contributing
 
-Contributions are not accepted: the project concluded in October 2026 and the repository was archived read-only on 2026-12-04. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Contributions are welcome: defect reports, documentation fixes and focused improvements that fit the research scope. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the governance model in [`GOVERNANCE.md`](GOVERNANCE.md) before opening a change.
 
 ## License
 
@@ -187,4 +185,5 @@ Vastloom is available under the Apache License 2.0; see [`LICENSE`](LICENSE). Co
 
 ---
 
-Created by [Michael Gasperini (Mikesoft)](https://mikesoft.it). Retired 2026-12-04.
+Maintained by [Michael Gasperini (Mikesoft)](https://mikesoft.it).
+If this project is useful to you, consider [sponsoring its maintenance](https://github.com/sponsors/TheStreamCode).

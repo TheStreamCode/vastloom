@@ -58,8 +58,7 @@ Seven measured steps; nothing beyond them is claimed.
   store = 6,995,540,764 B, inside the 10 GB budget) and fetches selected complete expert bundles
   on demand under a 2,000,000,000-byte disk cache, 268,435,456-byte staging and a
   1,073,741,824-byte RAM cache. SHA-256 first-touch digests; no dependency on the VRAM payload
-  tier; no fetch occurs in this project. Evidence:
-  [`planning/D4_ON_DEMAND_EXPERT_RANGES.md`](planning/D4_ON_DEMAND_EXPERT_RANGES.md).
+  tier; no fetch occurs in this project.
 
 **Not claimed:** full-model parity, throughput, a VRAM *payload* tier, ratio-128 layers or
 learned-router/full-depth execution. Three layers are 3 of 43 and the five-token prompt is not the

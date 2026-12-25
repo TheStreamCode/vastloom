@@ -8,8 +8,7 @@ This file applies to the entire repository. Human-facing contribution rules are 
 Vastloom is a native, hardware-adaptive local inference runtime that treats VRAM, RAM and
 NVMe as a model-aware hierarchy.
 
-**North star.** The capability-transfer vision lives in
-`docs/archive/deepseek_0731/CAPABILITY_TRANSFER_VISION.md`: a fast, dense, resident **frontman**
+**North star.** The historical capability-transfer vision describes a fast, dense, resident **frontman**
 (default `gemma-4-12B-it` QAT Q4) expanded at runtime by a **dormant brain**
 (`deepseek-v4-flash-0731` on NVMe) through bounded bridges — offline distillation into
 compact low-rank modules, a selective oracle wake-up, and retrieval. It is explicitly *not*
@@ -63,8 +62,7 @@ this path pass (`vastloom_deepseek_v4_layer_oracle` 87.14 s,
 the chain contract test includes the five-token leg; the GPU chain
 (`--cuda-experts --gpu-limit 64`: offered 116, accelerated 54, declined 62, evicted 28,
 26 resident matrices / 66,350,080 B, uploaded 135,659,520 B) is bit-identical to the CPU chain
-(max abs diff 0.0). The D4 design (`docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md`) closes its
-design gate with §11 decisions: SHA-256 first-touch digests, a 2,000,000,000-byte disk bundle
+(max abs diff 0.0). The D4 design closes its design gate with §11 decisions: SHA-256 first-touch digests, a 2,000,000,000-byte disk bundle
 cache / 268,435,456-byte staging / 1,073,741,824-byte RAM expert cache, no dependency on the
 VRAM payload tier, and no fetch in this project. That is the whole measured claim: device
 residency is **not** a VRAM payload tier (bundles still enter governed RAM first;
@@ -77,9 +75,8 @@ The evidence is `docs/reports/D2_IQ2XXS_LAYER0_RANGE_EXECUTION.md`,
 `docs/reports/D2B_LAYER0_ORACLE_VALIDATION.md`,
 `docs/reports/D3_HASH_CHAIN_VALIDATION.md`,
 `docs/reports/D3B_CHAIN_ORACLE_VALIDATION.md`,
-`docs/reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md` and
-`docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md`; the remaining items outside the current research
-scope are listed in `docs/ROADMAP.md`. The memory
+`docs/reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md`. The remaining items outside the current
+research scope are not planned. The memory
 contract is: selected experts placed in VRAM with a bounded fallback to system RAM,
 always-active trunk weights streamed from NVMe under the Governor, and no full model resident.
 IQ1 / `UD-IQ1_S` remains non-product and historical; its pinned decoders and reduced-graph
@@ -112,8 +109,7 @@ rebuilt at the pinned revision; the DeepSeek refocus does not depend on that bac
 is range-slice based, and D1/D2a/D2b, D3 (single- and multi-token) and the closed D4 design have
 now published measured evidence. The remaining items (VRAM *payload* tier, ratio-128,
 learned-router/full-depth execution) are not implemented and remain outside the current research
-scope. The entry criteria are recorded in `docs/ROADMAP.md`; treat a request to re-run a
-large-model test without them as blocked, not as a task.
+scope. Those items remain outside the current research scope; treat a request to re-run a large-model test without the required checkpoint as blocked, not as a task.
 
 **Current release scope (`0.5.0-alpha.1`, 2026-10-20).** A maintenance and serve-safety update on
 the **dense SmolLM2 path**: JSON-object constrained decoding

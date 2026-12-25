@@ -137,13 +137,9 @@ model graph exists yet. This proves the first real GPU math/copy boundary only.
 
 ## Current inference paths
 
-> **Track boundary (October 2026).** The M5-M9 mechanism narrative that previously lived
-> in this section - the DeepSeek loading, residency, graph and kernel story - is preserved
-> verbatim in
-> [`archive/deepseek_0731/ARCHITECTURE_NARRATIVE.md`](archive/deepseek_0731/ARCHITECTURE_NARRATIVE.md),
-> where the historical track keeps its documentation. This section describes the paths the runtime
-> executes today: the Qwen3.8 comparison/validation path, then the October 2026 DeepSeek
-> range-slice path.
+> **Track boundary (October 2026).** The earlier M5-M9 mechanism narrative is historical and is
+> no longer kept in this repository. This section describes the paths the runtime executes today:
+> the Qwen3.8 comparison/validation path, then the October 2026 DeepSeek range-slice path.
 
 The comparison/validation execution path is Qwen3.8-Flash-Next (`qwen4exp`) on the official unsloth Q8_0
 GGUF checkpoint (6 shards, 175.3 GiB), dispatched automatically from safetensors or GGUF:
@@ -173,8 +169,7 @@ VRAM-resident tier (`--cuda-experts`); an opt-in ggml SIMD backend serves suppor
 matvecs (`--ggml-backend`). Partial RoPE (64 of 256 dims, theta 1e7) and the PLE n-gram
 block are integrated. The measured position - greedy token parity with llama.cpp on the
 same checkpoint - is recorded in the
-[Q11C parity report](reports/Q11C_QWEN38_LLAMA_PARITY_VALIDATION.md); the milestone
-history is the [roadmap's Q11 series](ROADMAP.md).
+[Q11C parity report](reports/Q11C_QWEN38_LLAMA_PARITY_VALIDATION.md); the milestone history is recorded in the dated validation reports.
 
 **DeepSeek range-slice and chain path (October 2026 refocus).** The primary execution target is
 the `UD-IQ2_XXS` range-slice path, not a complete checkpoint. A metadata-only store (9,451,968 B)

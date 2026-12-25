@@ -128,9 +128,7 @@ route per layer/token: 15/15 identical · compressed window: 1 row, 6 slots/toke
 - **5 minutes**: this page, then [RESULTS.md](RESULTS.md) for the measured position.
 - **30 minutes**: [DEEPSEEK_V4_FLASH.md](DEEPSEEK_V4_FLASH.md) for the reduced-payload story,
   [ARCHITECTURE.md](ARCHITECTURE.md) for the control/data plane.
-- **Deep dive**: the dated reports in [reports/](reports/README.md), the roadmap in
-  [ROADMAP.md](ROADMAP.md), and the resume backlog in
-  [planning/FUTURE_WORK.md](planning/FUTURE_WORK.md).
+- **Deep dive**: the dated reports in [reports/](reports/README.md).
 
 ## See it run in two minutes
 

@@ -222,7 +222,7 @@ guard is implemented in the chain probe.
    static-hot and LFU on the same sequence, including the paging-cliff hypothesis.
 4. **Prefetch recall study.** The current three-layer slice has hash routing only, so learned-layer
    lookahead cannot be measured yet; record the experiment protocol and defer it to the first
-   learned-layer execution (F2 in `docs/planning/FUTURE_WORK.md`).
+   learned-layer execution (F2 in the research backlog).
 
 ## Conclusion
 
@@ -239,5 +239,4 @@ or throughput claims.
 - Vastloom code references: `src/io/bounded_io_pool.cpp`, `src/model/expert_loader.cpp`,
   `src/model/bound_range_loader.cpp`, `src/model/layer_streaming.cpp`,
   `src/inference/deepseek_v4_graph.cpp`, `src/cli/main.cpp`.
-- Resume backlog: [`docs/planning/FUTURE_WORK.md`](../planning/FUTURE_WORK.md).
 - Measured evidence: [`docs/reports/`](../reports/README.md).

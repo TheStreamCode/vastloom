@@ -81,9 +81,8 @@ constraint safe to attach to the streaming path.
 - **Routing-aware expert placement.** Reuse the min-peak objective for a consumer VRAM/RAM expert
   cache (roadmap Q11n). The falsifier is beating the OS page cache at equal RAM; the measured
   negative of the `--cuda-experts` tier must be answered first.
-- **Q11k chunked prefill.** The design is written in
-  [`docs/planning/Q11K_CHUNKED_PREFILL_DESIGN.md`](../planning/Q11K_CHUNKED_PREFILL_DESIGN.md) and
-  draws on DeepInfer's prefill/decode separation and batch metadata. It is blocked by the entry
+- **Q11k chunked prefill.** The design is written in a maintainer design record and draws on
+  DeepInfer's prefill/decode separation and batch metadata. It is blocked by the entry
   criteria recorded in the roadmap: the large checkpoint must be locally available again and the
   llama.cpp oracle parity battery must exist.
 

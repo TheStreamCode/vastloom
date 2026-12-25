@@ -191,7 +191,6 @@ learned-router/full-depth execution are not implemented and remain outside the c
 scope; `deepseek-forward` still requires a complete checkpoint. The safety boundaries
 are in [`SAFETY.md`](SAFETY.md).
 
-
 ## TinyTransformer adapter boundary
 
 The alpha.2 adapter defines:

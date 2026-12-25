@@ -57,7 +57,6 @@ The loopback server exposes `GET /v1/models` and `POST /v1/chat/completions` on 
 - **Real-model adapters.** SmolLM2 dense CPU inference, OLMoE CPU expert streaming with exact I/O telemetry and an opt-in two-hit adaptive expert-cache policy, and the DeepSeek reduced-payload probes above; a header snapshot is never treated as a runnable model.
 - **Native CUDA control boundary.** Toolkit-free driver discovery, Governor-first allocation, one scalar PTX RMSNorm parity kernel and a bounded VRAM-resident matvec accelerator used by the DeepSeek reduced-payload graphs, without a CUDA toolkit or `nvcc`.
 - **External-oracle validation.** llama.cpp, built from source against the same checkpoints, is the falsification authority; self-pinned tests alone are not evidence.
-- **Measured, not asserted.** Every milestone has a dated validation report under [`docs/reports/`](docs/reports/README.md) that distinguishes simulated traces, warm-cache measurements, process-visible I/O and physical device traffic.
 - **Local-only surface.** No telemetry, no remote API; the only HTTP surface is the explicit loopback server.
 
 ## Requirements
@@ -145,7 +144,7 @@ Vastloom is an active experimental research project in governed local inference 
 
 The October 2026 refocus returned the **primary research track** to DeepSeek V4 Flash 0731 (`UD-IQ2_XXS`), pursued with bounded exact range slices because the full 90.86 GB checkpoint is not stored. The measured steps cover a metadata-only IQ2_XXS store and verified range imports (780,087,788 B in 45 ranges); one deterministic layer-0 execution (129,280 logits, argmax 30,528); bit-identical device expert residency with bounded CPU fallback; independent layer-0 and three-layer chain oracles (logits within 9.54e-07 and 1.91e-06), including a five-token prefill that opens the layer-2 4:1 compressed window (logits within 1.91e-06, hidden within 5.96e-08); a deterministic 2/3-layer hash-routed chain with opt-in CMake tests and a bit-identical GPU chain; and a design-only D4 on-demand byte budget with closed decisions. Qwen3.8-Flash-Next is the comparison/validation track.
 
-Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 layers or learned-router/full-depth execution. Those remaining items are outside the current research scope. The gate list is in [`docs/ROADMAP.md`](docs/ROADMAP.md#deepseek-refocus-october-2026).
+Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 layers or learned-router/full-depth execution. Those remaining items are outside the current research scope.
 
 ### Documentation
 
@@ -157,17 +156,12 @@ Not claimed: full-model parity, throughput, a VRAM *payload* tier, ratio-128 lay
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — control plane, data plane, CUDA driver boundary and memory hierarchy.
 - [`docs/SAFETY.md`](docs/SAFETY.md) — threats considered, budget ownership and the safety state machine.
 - [`docs/REFERENCE_PLAN.md`](docs/REFERENCE_PLAN.md) — the reference-PC admission gate and current planning output.
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — milestone status and the acceptance gates that were not executed.
-- [`docs/HISTORY.md`](docs/HISTORY.md) — the chronological development log preserved from the README.
 - [`docs/DEEPSEEK_V4_FLASH.md`](docs/DEEPSEEK_V4_FLASH.md) — the DeepSeek V4 Flash 0731 reduced-payload track, its measured gates and the dated metadata/reference foundation.
 - [`docs/reports/`](docs/reports/README.md) — dated validation reports for every milestone, including the DeepSeek reduced-payload series: the layer-0 range execution, the device-residency and layer-0-oracle reports, and the chain, chain-oracle and multi-token-oracle reports.
-- [`docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md`](docs/planning/D4_ON_DEMAND_EXPERT_RANGES.md) — the design-only on-demand expert-range plan and byte budget.
-- [`docs/planning/FUTURE_WORK.md`](docs/planning/FUTURE_WORK.md) — the consolidated, dependency-ordered backlog for resuming the research, with entry criteria and explicit non-goals.
 - [`docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md`](docs/reports/P0_EXPERT_PACK_IO_VALIDATION.md) — the follow-up expert-pack and buffered/bypass I/O experiment: one aligned read per expert, byte-identical outputs, neutral warm-cache timings.
 - [`docs/reports/C_SMOLLM2_END_TO_END_VALIDATION.md`](docs/reports/C_SMOLLM2_END_TO_END_VALIDATION.md) — the small-model end-to-end path: pinned SmolLM2-135M import with CLI/reference and serve contracts passing.
-- [`docs/planning/A_SLICE_RESEARCH_FINDINGS.md`](docs/planning/A_SLICE_RESEARCH_FINDINGS.md) — the slice suite result and ranked next speed experiments.
 - [`docs/reports/SIMD_BACKEND_EXPERIMENT.md`](docs/reports/SIMD_BACKEND_EXPERIMENT.md) — the measured scalar-vs-ggml SIMD experiment: 12.5× on layer 0, 3.2× on the five-token chain, opt-in and not bit-identical.
-- [`docs/research/CONSUMER_STREAMING_INFERENCE.md`](docs/research/CONSUMER_STREAMING_INFERENCE.md) and the [PDF edition](docs/research/vastloom-streaming-moe-inference.pdf) — the systems working paper.
+- [`docs/research/CONSUMER_STREAMING_INFERENCE.md`](docs/research/CONSUMER_STREAMING_INFERENCE.md) — the systems working paper.
 - [`docs/research/SSD_STREAMING_PEER_REVIEW.md`](docs/research/SSD_STREAMING_PEER_REVIEW.md) — the peer review of Kimi K3 SSD streaming, DwarfStar/ds4, Colibri and WARP, with the prioritized I/O and placement improvements.
 - [`docs/MANIFEST_V1.md`](docs/MANIFEST_V1.md), [`docs/TINY_MODEL_V1.md`](docs/TINY_MODEL_V1.md), [`docs/RELEASING.md`](docs/RELEASING.md) and [`docs/BRANDING.md`](docs/BRANDING.md) — format, fixture, release and brand references.
 

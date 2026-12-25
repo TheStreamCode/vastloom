@@ -7,9 +7,7 @@ mmap-based engines it measured against. The numbered evidence for each claim is 
 ## North star
 
 The further north star, a fast resident frontman expanded at runtime by a dormant brain on NVMe
-through bounded bridges, is documented separately in
-[`archive/deepseek_0731/CAPABILITY_TRANSFER_VISION.md`](archive/deepseek_0731/CAPABILITY_TRANSFER_VISION.md).
-It is a compass for future work, not a claim about what runs today.
+through bounded bridges, is a compass for future work, not a claim about what runs today.
 
 ## Why Vastloom exists
 
@@ -132,7 +130,7 @@ What the project established, each with its evidence:
   ([D2b.1](reports/D2B_DEVICE_RESIDENCY_VALIDATION.md)).
 - **A design-only on-demand byte budget.** D4 pre-downloads the always-active ranges once and
   fetches selected complete expert bundles on demand under Governor bounds; no fetch or execution
-  occurs in this project ([D4 design](planning/D4_ON_DEMAND_EXPERT_RANGES.md)).
+  occurs in this project (design-only D4 analysis).
 - **Independent greedy parity on a 125B MoE (comparison/validation track).** The native runtime
   generates the identical 16-token continuation as stock llama.cpp (`6fe7498`, CPU, same official
   Q8_0 checkpoint) on the pinned prompt — two independent implementations agreeing token for token
@@ -271,7 +269,6 @@ Items 5–9 were not executed and remain outside the current research scope; the
 document covers the on-demand expert-range strategy, and the remaining subsystems would need new
 work or the complete checkpoint.
 
-Detailed acceptance gates are in [`ROADMAP.md`](ROADMAP.md).
 The reference-PC working-set rule is defined in
 [`REFERENCE_PLAN.md`](REFERENCE_PLAN.md#reference-pc-model-admission-gate).
 
@@ -282,9 +279,7 @@ The systems experience of this project is written up as a working paper (August
 
 - [`research/CONSUMER_STREAMING_INFERENCE.md`](research/CONSUMER_STREAMING_INFERENCE.md)
   — consumer streaming inference for large MoE models: governed memory
-  hierarchy, measured results and negative results;
-- [`research/vastloom-streaming-moe-inference.pdf`](research/vastloom-streaming-moe-inference.pdf)
-  — the same paper rendered for reading and sharing.
+  hierarchy, measured results and negative results.
 
 Related feasibility notes live beside it: the
 [capability-transfer analysis](research/CAPABILITY_TRANSFER_FEASIBILITY.md),

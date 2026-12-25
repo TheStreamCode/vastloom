@@ -20,9 +20,8 @@ implements four things and re-measures none of the large-model records:
 
 The work is the `P0` slice recorded in
 [`docs/research/DEEPINFER_REVIEW.md`](../research/DEEPINFER_REVIEW.md); the blocked
-large-model backlog (Q11k, KV compression, routing-aware expert placement) is documented in
-[`docs/planning/Q11K_CHUNKED_PREFILL_DESIGN.md`](../planning/Q11K_CHUNKED_PREFILL_DESIGN.md)
-and was not implemented.
+large-model backlog (Q11k, KV compression, routing-aware expert placement) is documented in a
+maintainer design record and was not implemented.
 
 ## Environment
 

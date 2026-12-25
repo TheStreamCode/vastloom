@@ -36,8 +36,8 @@ the validation evidence behind it. Execution status by model profile is summariz
   [D2b.2 layer-0 oracle](reports/D2B_LAYER0_ORACLE_VALIDATION.md),
   [D3 chain](reports/D3_HASH_CHAIN_VALIDATION.md),
   [D3b chain oracle](reports/D3B_CHAIN_ORACLE_VALIDATION.md),
-  [D3c multi-token oracle](reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md) and
-  [D4 design](planning/D4_ON_DEMAND_EXPERT_RANGES.md).
+  [D3c multi-token oracle](reports/D3C_MULTITOKEN_ORACLE_VALIDATION.md). The D4 on-demand
+design is a design-only record kept outside the public tree.
 - **Boundary:** three of 43 layers, no full-model or throughput claim, no VRAM payload tier;
   ratio-128 and learned-router/full-depth execution are not implemented and remain outside the
   current research scope.

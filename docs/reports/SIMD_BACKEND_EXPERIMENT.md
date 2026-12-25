@@ -1,8 +1,7 @@
 # SIMD backend experiment — scalar vs ggml
 
 Date: 2026-10-26. This is a speed experiment on the existing DeepSeek range slices, not a default
-change and not a product claim. It answers the first question from
-[`A_SLICE_RESEARCH_FINDINGS.md`](../planning/A_SLICE_RESEARCH_FINDINGS.md): how much does the
+change and not a product claim. It answers the first research question: how much does the
 optional ggml SIMD backend actually buy on this workload, and at what numerical cost?
 
 ## Setup

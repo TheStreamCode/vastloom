@@ -1,5 +1,14 @@
 # Changelog
 
+## Archived (2026-12-26)
+
+- **Repository archived as a read-only research record.** README, CONTRIBUTING, SECURITY,
+  SUPPORT and project-status notes now state the closed status consistently: no further
+  development, releases, model downloads, support or security updates are provided, and
+  contributions are not accepted. The source, tests and dated reports are preserved
+  unchanged; no code or test changed. The earlier 2026-12-17 documentation-restoration entry
+  below is retained as history.
+
 ## Unreleased (documentation restoration, 2026-12-17)
 
 - **Documentation restored to active-project status.** The README, contribution, support and

@@ -1,6 +1,10 @@
 # Governance
 
-Vastloom uses a maintainer-led governance model during its alpha phase. Michael Gasperini
+> **Archived 2026-12-26.** This document is preserved as a historical governance record for a
+> concluded research project. It does not describe an active governance process;
+> contributions, releases and support are no longer active.
+
+Vastloom used a maintainer-led governance model during its alpha phase. Michael Gasperini
 is the founding maintainer and release authority. Contributors earn broader responsibility
 through sustained, technically sound work and respectful community participation.
 

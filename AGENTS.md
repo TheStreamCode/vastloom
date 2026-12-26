@@ -3,6 +3,11 @@
 This file applies to the entire repository. Human-facing contribution rules are in
 `CONTRIBUTING.md`; automated coding agents must follow both documents.
 
+> **Archived 2026-12-26.** Vastloom is a concluded research project and this repository is a
+> read-only historical record. Do not start new features, download models, refresh dated
+> reports or open changes against it. The guidance below is preserved so the record can be
+> read and reproduced accurately, not as a request for new work.
+
 ## Mission and current boundary
 
 Vastloom is a native, hardware-adaptive local inference runtime that treats VRAM, RAM and
@@ -68,8 +73,8 @@ VRAM payload tier, and no fetch in this project. That is the whole measured clai
 residency is **not** a VRAM payload tier (bundles still enter governed RAM first;
 `ResidencyObject` VRAM is unused); the VRAM *payload* tier, ratio-128 layers and
 learned-router/full-depth execution are not implemented and remain outside the current research
-scope; there is no throughput or full-model result. **Project status: active experimental
-research project; this is the current measured boundary.**
+scope; there is no throughput or full-model result. **Project status: archived experimental
+research record (2026-12-26); this is the final measured boundary.**
 The evidence is `docs/reports/D2_IQ2XXS_LAYER0_RANGE_EXECUTION.md`,
 `docs/reports/D2B_DEVICE_RESIDENCY_VALIDATION.md`,
 `docs/reports/D2B_LAYER0_ORACLE_VALIDATION.md`,

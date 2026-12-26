@@ -1,17 +1,12 @@
 # Support
 
-Vastloom is experimental research software, provided without warranty. The project is
-active and community support is best effort.
+Vastloom is archived. The project concluded in October 2026 and the repository was archived
+on 2026-12-26. No support is provided.
 
-- Use GitHub Issues for reproducible defects.
-- Use GitHub Discussions for setup questions, hardware observations and research ideas.
-- Use the private contact in [SECURITY.md](SECURITY.md) for vulnerabilities.
+Issues, discussions and pull requests are read-only. The source, offline tests and dated
+reports remain available as a historical research record, without warranty. No security
+updates are provided; see [SECURITY.md](SECURITY.md).
 
-Before reporting a bug, run `vastloom version`, `vastloom doctor --json`, and the smallest
-relevant self-test. Include the commit, operating system, compiler, CPU, GPU, RAM, exact
-model revision, command and complete non-sensitive error output. Do not upload model weights,
-API keys, personal prompts or proprietary data.
-
-The current release includes the loopback-only OpenAI-compatible endpoints documented in
-the README. It does not promise full DeepSeek V4 Flash support, complete CUDA inference,
-production SLAs, a feature roadmap or response timelines. Community support is best effort.
+The archived [README](README.md) documents the build and test commands and the optional
+real-model checks. Model checkpoints, imported stores and external tools are not distributed
+or maintained by this repository.

@@ -147,5 +147,5 @@ not required to reproduce any claim on this page.
 
 ---
 
-*Vastloom is experimental research software, provided without warranty. Every number here is a dated
+*Vastloom is an archived research record, provided without warranty. Every number here is a dated
 record of the run that produced it; the report is the authority, not this summary.*
